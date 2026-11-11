@@ -33231,13 +33231,30 @@ store_new_players_only		Только для новых игроков
 play_ban_public_lobbies_blocked		Ваш запрет на игру блокирует и игры, созданные игроками. Тренировочную игру начать всё ещё можно.
 boss_info_kongor_scaling_desc		Kongor возрождается через 5 минут после гибели. Каждое возрождение даёт:\n\n^o+2000^* макс. здоровья\n^o+30^* урона\n^o+1^* брони\n^o+2^* маг. брони\n\nKongor также получает +100 здоровья и +2 урона в минуту.\n\n^oНаграда за убийство:^*\n^o- Опыт:^* 1400 / 1600 / 1800 / 2000 / 2200\n^o- Золото (добившему):^* 250 / 300 / 350 / 400 / 450\n^o- Золото (команде):^* 150 / 175 / 200 / 225 / 250
 store_marketplace_play_banned_btn			Marketplace Unavailable
+store_marketplace_trade_locked_banner			Недавно сменились электронная почта или телефон вашего аккаунта, поэтому покупка и продажа на площадке приостановлены, чтобы защитить ваши предметы. Торговля снова откроется через {hours} ч. Снять уже выставленные лоты по-прежнему можно. Если это сделали не вы, обратитесь в поддержку.
+store_marketplace_trade_locked_btn			Торговля приостановлена
+store_marketplace_trade_locked_message			Торговля на площадке приостановлена: недавно сменились электронная почта или телефон вашего аккаунта.
+store_marketplace_price_rose			Продавец поднял цену этого лота. Проверьте новую цену и купите снова, если он вам все еще нужен.
+store_marketplace_listing_unavailable			Этот лот продали, сняли или изменили до завершения покупки. Ничего не куплено.
+store_trade_device_title			Подтвердите устройство
+store_trade_device_intro			Чтобы защитить ваши предметы и Jade, торговля на площадке возможна только с подтвержденных устройств. Мы отправим 6-значный код на вашу подтвержденную электронную почту или телефон.
+store_trade_device_sent			Введите 6-значный код, отправленный на вашу подтвержденную электронную почту или телефон.
+store_trade_device_send			Отправить код
+store_trade_device_verify			Подтвердить и продолжить
+store_trade_device_resend			Отправить новый код
+store_trade_device_cancelled			Это устройство еще не подтверждено для торговли. Попробуйте снова и подтвердите его, чтобы продолжить.
+store_trade_device_needs_email			Для торговли на площадке у аккаунта должна быть подтвержденная электронная почта. Подтвердите ее и попробуйте снова.
+store_trade_device_rate_limited			Слишком много попыток. Подождите немного и попробуйте снова.
+store_trade_device_invalid_code			Код неверный или устарел. Проверьте последнее сообщение или отправьте новый код.
+store_trade_device_sign_in_again			Этот сеанс не удается подтвердить. Выйдите, войдите снова и повторите попытку.
+store_trade_device_generic			Что-то пошло не так. Попробуйте еще раз.
+store_trade_device_use_store			Перед торговлей подтвердите это устройство. Откройте площадку в магазине и купите или продайте там, чтобы получить код.
 main_reconnect_note		Примечание: если вернуться в матч не получается, зайдите в публичное лобби. Пока ошибка не исправлена, это сбросит ваш статус.
 boss_info_kongor_ability4_desc		Даёт 70% снижения длительности дебаффов, длительности оглушений и сопротивления замедлениям. При Оглушении эти сопротивления растут на 15% (предел 100%).\n\nВраги, атакующие Kongor, получают на 50% меньше вампиризма.
 mm_machine_tag_denied_reason_shared		^279{name}:^* делит компьютер с другим участником группы
 mm_machine_tag_retag_error_generic		Не удалось сменить привязку. Повторите попытку позже.
 boss_info_kongor_reward2_name		Союзный Kongor
 options_checkbox_inventory_dragdrop		Перетаскивание предметов
-store_powered_by							POWERED BY
 play_ban_notice_temporary				Ошибка: вам запрещено играть. Причина: {reason} - истекает через {remaining}
 options_hdr_mode_tip		scRGB (FP16) - самый совместимый; HDR10 (PQ) - 10-битный. Если цвета выглядят неправильно, переключите.
 mm_mmr_caldavar_tip							MMR (рейтинг подбора) на Forests of Caldavar
@@ -33256,6 +33273,7 @@ boss_info_phoenix_stat_armor		^oБроня:^* 15
 system_bar_buy_jades							BUY
 options_checkbox_disable_input_background		Блокировать ввод в фоне
 vanity_cat_teleports						Teleport
+vanity_cat_itemskins						Скины предметов
 boss_info_scaling_header		Рост силы
 starter_package_no_store_reminder	Не напоминать в магазине
 store_no_listings_available					Нет доступных лотов
@@ -33337,6 +33355,8 @@ boss_info_phoenix_stat_health		^oЗдоровье:^* 4000
 mm_unranked_roles_notice					Приоритет ролей учитывается только в рейтинговом Forests of Caldavar
 tutorial_slide_hero_attributes_example_suffix				^369Интеллекте^*, она также получает 1 урона за каждую единицу ^369Интеллекта^*
 login_error_account_disabled_reason		Этот аккаунт отключён, войти с него нельзя. Причина: {reason}
+login_error_password_reset_required		Перед входом нужно сбросить пароль. Нажмите OK, затем "Забыли пароль?", чтобы задать новый на heroesofnewerth.com.
+main_login_forgot_password			Забыли пароль?
 play_ban_reason_unspecified				Причина не указана
 boss_info_phoenix_stat_magic_armor		^oМаг. броня:^* 25
 mm_play_ban_denied_body					Следующим участникам группы запрещено играть:
