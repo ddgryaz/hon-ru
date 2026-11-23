@@ -12593,6 +12593,10 @@ im_error_self								Вы не можете писать себе!
 
 
 
+im_close_conversation						Закрыть чат
+
+
+
 
 
 
@@ -19436,11 +19440,11 @@ ui_items_cc_right_click_invite_to_game		Пригласить в игру
 
 
 
-ui_items_cc_right_click_mute				Отключить звук
+ui_items_cc_right_click_mute				Заглушить
 
 
 
-ui_items_cc_right_click_unmute 				Включить звук
+ui_items_cc_right_click_unmute 				Снять заглушение
 
 
 

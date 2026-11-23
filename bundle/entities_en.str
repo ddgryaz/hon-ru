@@ -115607,7 +115607,7 @@ Shop_Recommended_name											Recommended
 
 
 
-Shop_Boots_name													Boots
+Shop_Basic_Boots_name													Boots
 
 
 
@@ -115615,7 +115615,7 @@ Shop_Boots_name													Boots
 
 
 
-Shop_Boots_description											Этот магазин предлагает выбор обуви для увеличения скорости, включая Marchers и Post Haste.
+Shop_Basic_Boots_description											Этот магазин предлагает выбор обуви для увеличения скорости, включая Marchers и Post Haste.
 
 
 
@@ -115639,7 +115639,7 @@ Shop_Boots_description											Этот магазин предлагает в
 
 
 
-Shop_Consumables_name											Consumables
+Shop_Basic_Consumables_name											Consumables
 
 
 
@@ -115647,7 +115647,7 @@ Shop_Consumables_name											Consumables
 
 
 
-Shop_Consumables_description									Магазин Расходников предоставляет различные временные предметы, включая варды и зелья маны, необходимые для стратегического преимущества.
+Shop_Basic_Consumables_description									Магазин Расходников предоставляет различные временные предметы, включая варды и зелья маны, необходимые для стратегического преимущества.
 
 
 
@@ -115671,7 +115671,7 @@ Shop_Consumables_description									Магазин Расходников пр�
 
 
 
-Shop_Damage_name												Damage
+Shop_Basic_Damage_name												Damage
 
 
 
@@ -115679,7 +115679,7 @@ Shop_Damage_name												Damage
 
 
 
-Shop_Damage_description											Магазин Урона содержит предметы для увеличения атакующих способностей и необходим для максимизации наносимого урона.
+Shop_Basic_Damage_description											Магазин Урона содержит предметы для увеличения атакующих способностей и необходим для максимизации наносимого урона.
 
 
 
@@ -115703,7 +115703,7 @@ Shop_Damage_description											Магазин Урона содержит п�
 
 
 
-Shop_Defense_name												Defense
+Shop_Basic_Defense_name												Defense
 
 
 
@@ -115711,7 +115711,7 @@ Shop_Defense_name												Defense
 
 
 
-Shop_Defense_description										Магазин Защиты содержит предметы для усиления здоровья, брони и выживаемости, позволяя выдерживать больше урона в бою.
+Shop_Basic_Defense_description										Магазин Защиты содержит предметы для усиления здоровья, брони и выживаемости, позволяя выдерживать больше урона в бою.
 
 
 
@@ -115735,7 +115735,7 @@ Shop_Defense_description										Магазин Защиты содержит �
 
 
 
-Shop_Enchantment_name											Enchantment
+Shop_Basic_Enchantment_name											Enchantment
 
 
 
@@ -115743,7 +115743,7 @@ Shop_Enchantment_name											Enchantment
 
 
 
-Shop_Enchantment_description									Магазин Зачарований содержит уникальные предметы с различными магическими эффектами, такие как превращающий Sheepstick и универсальный Push Staff.
+Shop_Basic_Enchantment_description									Магазин Зачарований содержит уникальные предметы с различными магическими эффектами, такие как превращающий Sheepstick и универсальный Push Staff.
 
 
 
@@ -115767,7 +115767,7 @@ Shop_Enchantment_description									Магазин Зачарований со�
 
 
 
-Shop_Supportive_name											Supportive
+Shop_Basic_Supportive_name											Supportive
 
 
 
@@ -115775,7 +115775,7 @@ Shop_Supportive_name											Supportive
 
 
 
-Shop_Supportive_description										Магазин Поддержки содержит предметы для помощи союзникам или себе, усиливая командную синергию и обеспечивая тактические преимущества.
+Shop_Basic_Supportive_description										Магазин Поддержки содержит предметы для помощи союзникам или себе, усиливая командную синергию и обеспечивая тактические преимущества.
 
 
 
