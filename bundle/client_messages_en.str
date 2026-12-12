@@ -776,37 +776,30 @@ chat_notification_clan_kick_self		{changer} исключил вас из кла�
 
 // chat commands
 
-chat_command_whisper				/whisper
+chat_command_whisper				/whisper,/w
 
-chat_command_whisper 			/w
 
-chat_command_whisper_info			^279*^707 /whisper <имя> <сообщение>.
 
 chat_command_staffmessage			/staffmessage
 
-chat_command_staffmessage_info		^279*^707 /staffmessage <message>.
 
 chat_command_servermessage			/servermessage
 
-chat_command_servermessage_info		^279*^707 /servermessage <message>.
 
-chat_command_reply					/reply
+chat_command_reply					/reply,/r
 
-chat_command_reply 			/r
 
 chat_command_reply_invalid			^279* Вам никто не шептал!
 
-chat_command_reply_info				^279*^707 /reply <message>.
 
 chat_command_buddy					/buddy
 
-chat_command_friend					/friend
+chat_command_friend					/friend,/f
 
-chat_command_friend_info			^279*^707 /friend add <имя>.
 
 chat_command_buddy_short			/b
+chat_command_unfriend				/unfriend
 
-chat_command_friend_short			/f
 
 chat_command_buddy_list				list
 
@@ -886,21 +879,17 @@ chat_command_clan_leave_short		l
 
 chat_command_clan_leave_help		^279*^707 /clan leave.
 
-chat_command_clear					/clear
+chat_command_clear					/clear,/cl
 
-chat_command_clear_short			/cl
 
-chat_command_join					/join
+chat_command_join					/join,/j
+chat_command_leave					/leave
 
-chat_command_join_help				^279*^707 /join <канал> "пароль". (пароль в кавычках)
 
-chat_command_join_short				/j
 
-chat_command_invite					/invite
+chat_command_invite					/invite,/i
 
-chat_command_invite_short			/i
 
-chat_command_invite_info			^279*^707 /invite <user>.
 
 chat_command_whois					/whois
 
@@ -948,11 +937,13 @@ chat_command_topic_help				^279*^707 /topic
 
 chat_command_topic_set_help			^279*^707 /topic <тема> (нужны права админа канала)
 
-chat_command_kick					/kick
+chat_command_kick					/kick,/k
+chat_command_mute					/mute
+chat_command_unmute					/unmute
+chat_command_muteping				/muteping
+chat_command_unmuteping				/unmuteping
 
-chat_command_kick_short				/k
 
-chat_command_kick_info /kick <игрок> (нужны права админа канала)
 
 chat_command_ban					/ban
 
@@ -1164,25 +1155,23 @@ chat_command_ping_all				/pingall
 
 chat_command_ping_all_short			/pa
 
-chat_command_available				/available
+chat_command_available				/available,/status
 
 chat_command_available_message		^279* Ваш статус чата теперь «Доступен».
 
 chat_command_afk					/afk
 
-chat_command_afk_message			^279* Ваш статус чата теперь "Вдали от клавиатуры": {reason}
+chat_command_afk_message			^279* Ваш статус в чате теперь "Вдали от клавиатуры"{reason}
 
 chat_command_dnd					/dnd
 
-chat_command_dnd_message			^279* Ваш статус в чате теперь "Не беспокоить": {reason}
+chat_command_dnd_message			^279* Ваш статус в чате теперь "Не беспокоить"{reason}
 
-chat_command_dnd_info				^279*^707 /dnd <сообщение режима не беспокоить>
 
 chat_command_streaming				/streaming
 
-chat_command_streaming_message		^279* Ваш статус чата теперь "Трансляция": {reason}
+chat_command_streaming_message		^279* Ваш статус в чате теперь "Трансляция"{reason}
 
-chat_command_streaming_info			^279*^707 /streaming <сообщение о трансляции>
 
 
 
@@ -1216,9 +1205,8 @@ chat_command_admin_cmd_help			^279*^707 /admincmd <команда...> - отпр
 
 
 
-chat_command_help					/help
+chat_command_help					/help,/h
 
-chat_command_help_short				/h
 
 chat_command_character				/
 
@@ -1226,23 +1214,29 @@ chat_command_invalid_format			^279* Неверный формат команды
 
 chat_command_invalid_format_multi	^279* Неверный формат команды. Правильный формат один из:
 
-chat_command_invalid_command		^279* Неверная команда. Введите {helpcommand} для получения списка команд.
+chat_command_invalid_command		^279* Неверная команда. Введите /help, чтобы увидеть список команд.
+chat_command_error_player_not_found	^279* Игрок с именем "{name}" не найден.
+chat_command_kick_failed			^279* Игрок {player} не в вашей группе.
+chat_command_mute_confirm			^279* Сообщения от {player} скрыты.
+chat_command_unmute_confirm			^279* Сообщения от {player} снова видны.
+chat_command_muteping_confirm		^279* Сигналы от {player} на карте скрыты.
+chat_command_unmuteping_confirm		^279* Сигналы от {player} на карте снова видны.
 
 chat_command_help_valid				^279* Доступные команды:
 
-chat_command_help_whisper			^279*^707 /whisper <nickname> <message>^279 — Шёпот пользователю.
+chat_command_help_whisper			^279*^707 /whisper <имя> <сообщение>^279 - Отправляет личное сообщение игроку.
 
-chat_command_help_reply				^279*^707 /reply <message>^279 — Ответ на последний шёпот.
+chat_command_help_reply				^279*^707 /reply <сообщение>^279 - Отвечает на последнее личное сообщение.
 
 chat_command_help_buddy				^279*^707 /friend <command> <arguments>^279 — Различные команды, связанные с друзьями.
 
 chat_command_help_clan				^279*^707 /clan <command> <arguments>^279 — Различные команды, связанные с кланом.
 
-chat_command_help_join				^279*^707 /join <channel> "password"^279 — Присоединяет к указанному каналу (опционально укажите пароль в кавычках).
+chat_command_help_join				^279*^707 /join <канал>^279 - Подключает к каналу чата.
 
-chat_command_help_clear				^279*^707 /clear^279 — Очищает буфер чата.
+chat_command_help_clear				^279*^707 /clear^279 - Очищает окно чата.
 
-chat_command_help_invite			^279*^707 /invite <user>^279 — Приглашает указанного пользователя в текущую игру.
+chat_command_help_invite			^279*^707 /invite <имя>^279 - Приглашает игрока в группу.
 
 chat_command_help_whois				^279*^707 /whois <user>^279 — Получает информацию об указанном пользователе.
 
@@ -1252,7 +1246,7 @@ chat_command_help_joingame			^279*^707 /joingame <type> <param>^279 — Прис
 
 chat_command_help_topic				^279*^707 /topic [topic]^279 — Показывает или задаёт тему канала
 
-chat_command_help_kick				^279*^707 /kick <user>^279 — Исключает пользователя с канала (требуются права администратора).
+chat_command_help_kick				^279*^707 /kick <имя>^279 - Исключает игрока из группы.
 
 chat_command_help_ban				^279*^707 /ban <user>^279 — Банит пользователя на канале (требуются права администратора).
 
@@ -1292,15 +1286,27 @@ chat_command_help_matchup			^279*^707 /matchup^279 (только в игре) �
 
 chat_command_help_gameinfo			^279*^707 /gameinfo^279 (только в игре) — Показывает информацию о текущей игре.
 
-chat_command_help_available			^279*^707 /available^279					 — Переключает статус чата на «Доступен».
+chat_command_help_available			^279*^707 /available, /status^279 - Устанавливает статус "Доступен".
 
-chat_command_help_afk				^279*^707 /afk <afk message>^279			 — Переключает статус чата на «Вдали от клавиатуры», автоматически отвечает на шёпот указанным сообщением.
+chat_command_help_afk				^279*^707 /afk [сообщение]^279 - Включает или выключает статус "Вдали от клавиатуры".
 
-chat_command_help_dnd				^279*^707 /dnd <dnd message>^279			 — Переключает статус чата на «Не беспокоить», останавливает входящие шёпоты и автоматически отвечает на них указанным сообщением.
+chat_command_help_dnd				^279*^707 /dnd [сообщение]^279 - Включает или выключает статус "Не беспокоить".
+chat_command_help_friend			^279*^707 /friend <имя>^279 - Отправляет заявку в друзья.
+chat_command_help_unfriend			^279*^707 /unfriend <имя>^279 - Удаляет игрока из друзей.
+chat_command_help_leave				^279*^707 /leave^279 - Закрывает текущий канал или личный чат.
+chat_command_help_mute				^279*^707 /mute <имя>^279 - Скрывает сообщения игрока в чате.
+chat_command_help_unmute			^279*^707 /unmute <имя>^279 - Снова показывает сообщения игрока в чате.
+chat_command_help_muteping			^279*^707 /muteping <имя>^279 - Скрывает сигналы игрока на карте.
+chat_command_help_unmuteping		^279*^707 /unmuteping <имя>^279 - Снова показывает сигналы игрока на карте.
+chat_command_help_streaming			^279*^707 /streaming [сообщение]^279 - Включает или выключает статус "Трансляция".
+chat_command_help_colors			^279*^707 /colors^279 - Показывает коды цветов для чата.
+chat_command_help_servermessage		^279*^707 /servermessage <сообщение>^279 - Рассылает сообщение от имени сервера (только для сотрудников).
+chat_command_help_staffmessage		^279*^707 /staffmessage <сообщение>^279 - Рассылает сообщение от вашего имени (только для сотрудников).
+chat_command_server_message_failed	^279* Не удалось отправить сообщение.
 
 chat_command_help_weather			^279*^707 /weather^279 (только в игре) — Установить погодный эффект
 
-chat_command_help_misc				^279* Введите любую команду без аргументов для информации о её использовании.
+chat_command_help_misc				^279* Чтобы узнать, как указать имя или сообщение, введите команду без аргументов.
 
 
 
@@ -1342,7 +1348,6 @@ chat_command_colors_line_7		^279*^999 Свечение:   ^^;: белое све
 chat_im_send_failed_rate_limited		Слишком много сообщений. Подождите.
 chat_command_colors_line_3		^279*^999 ^^;o ^oоранжевый^999   ^^;p ^pфиолетовый^999   ^^;t ^tбирюзовый^999   ^^;n ^nкоричневый^999   ^^;v ^vсерый^999   ^^;k ^kчёрный^999   - заглавные тоже работают
 chat_command_colors_line_4		^279*^999 ^^;RGB - по одной цифре 0-9 на красный, зелёный и синий:   ^900^^;900^999   ^090^^;090^999   ^009^^;009^999   ^950^^;950^999   ^999^^;999
-chat_command_colors_info		^279*^707 /colors - список цветовых кодов для текста в чате.
 chat_im_send_failed_offline		Игрок не в сети
 chat_command_colors_line_6		^279*^999 Слоты игроков от ^^;!b до ^^;!n:   ^!bсиний^999 ^!tбирюзовый^999 ^!pфиолетовый^999 ^!yжёлтый^999 ^!oоранжевый^999 ^!iрозовый^999 ^!vсерый^999 ^!lголубой^999 ^!gтёмно-зелёный^999 ^!nкоричневый
 chat_command_colors_line_5		^279*^999 ^^;aRGBA - четвёртая цифра 1-9 задаёт непрозрачность:   ^a9009^^;a9009^999   ^a9005^^;a9005^999   ^a9002^^;a9002

@@ -4501,6 +4501,7 @@ vanity_cat_kill_effects						Эффекты убийства
 
 
 vanity_cat_kill_screens						Экраны убийства
+killscreen_plaque_default						Вас убил
 
 
 
@@ -33517,6 +33518,12 @@ mm_honor_coc_tip		Прочитать правила поведения Heroes of
 mm_npe_title		Аккаунт новичка
 mm_npe_body		Новички могут брать героев только своей роли. Все герои откроются после 100 матчей или раньше со статусом ветерана.
 mm_npe_cta		Стать ветераном
+mm_ad_flipflop_kicker				НОВЫЙ ЭКРАН УБИЙСТВА
+mm_ad_flipflop_title				FLIP-FLOP
+mm_ad_flipflop_body				Шлёп! След в пыли. Насмешка по-тайски.
+mm_ad_flipflop_features			40 тайских насмешек, английские субтитры и имя убийцы на табличке.
+mm_ad_cta						Купить
+mm_ad_view_store				В магазин
 mm_client_version_outofdate		Версия клиента устарела, перезапустите игру для обновления.
 mm_queue_cooldown_btn		Очередь доступна через: {time}
 mm_queue_btn_required		Отметьте роль поддержки, чтобы встать в очередь
@@ -33578,3 +33585,13 @@ store_bundle_preview		Предпросмотр профиля
 store_bundle_owned_count		Уже есть {owned} из {total} предметов
 store_bundle_error_title		Набор недоступен
 store_bundle_error_message		Набор не удалось обновить. Ваши предметы в сохранности. Попробуйте ещё раз.
+store_bundle_tag НАБОР
+store_bundle_only_in Только в наборе {bundle}
+store_bundle_also_in Также в наборе {bundle}
+jade_sale_eyebrow							ЧЁРНАЯ ПЯТНИЦА
+jade_sale_title							-{percent}% НА ВЕСЬ JADE
+jade_sale_chip							-{percent}%
+jade_sale_badge_unit						JADE
+jade_sale_ends_in						Осталось {time}
+jade_sale_left_days						{days}д {hours}ч {minutes}м
+jade_sale_left_hours						{hours}ч {minutes}м {seconds}с
