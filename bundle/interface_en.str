@@ -3329,6 +3329,8 @@ options_checkbox_right_click_deny				Добивание правой кнопк�
 
 
 options_checkbox_right_click_deny_tooltip		Позволяет щелкнуть правой кнопкой мыши по союзным крипам с низким количеством здоровья, чтобы попытаться добить крипа (Deny).
+options_checkbox_cast_through_invalid			Сквозь неподходящие цели
+options_checkbox_cast_through_invalid_tooltip	Если способность или предмет нельзя применить к юниту под курсором, игра выберет подходящую цель за ним или рядом с ним.
 
 
 
@@ -4821,6 +4823,8 @@ options_force_allow_out_of_range_casts Применять с текущей по
 
 
 options_force_allow_out_of_range_casts_tip Если включено, способность, примененная дальше максимальной дальности, сразу срабатывает на максимальной дальности.
+options_checkbox_smooth_ground_targeting		Плавное наведение на землю
+options_checkbox_smooth_ground_targeting_tip	При наведении способностей и предметов на землю игра сглаживает рельеф. Индикатор цели больше не прыгает и не смещается к камере из-за уступов и обрывов под курсором. Работает и при обычном применении, и при смарт-касте. Для скачков, размещения объектов и установки вардов по-прежнему используется точное положение курсора.
 
 
 
@@ -22509,6 +22513,7 @@ notify_buddy_online_dependent
 
 
 notify_buddy_online_info					вошел в систему.
+notify_buddy_online_launcher_info		сейчас в лаунчере.
 
 
 
@@ -26099,6 +26104,26 @@ sp_listlabel_add_friend				Добавить друга
 
 
 sp_listlabel_recent 				Последние игроки
+chat_presence_online					В сети
+chat_presence_launcher					В лаунчере
+chat_presence_menu						В меню
+chat_presence_offline					Не в сети
+chat_presence_away						Отошёл
+chat_presence_busy						Не беспокоить
+chat_presence_streaming					Ведёт стрим
+chat_presence_looking_for_party			Ищет группу
+chat_presence_party_looking_for_more	Набор в группу
+chat_presence_queue						В очереди
+chat_presence_lobby						В лобби
+chat_presence_draft						Выбирает героя
+chat_presence_game						В игре
+chat_presence_practice					На тренировке
+chat_presence_spectating				Наблюдает
+chat_presence_activity_queue			В очереди {time}
+chat_presence_activity_game				{map} {hero} {time}
+chat_presence_activity_practice			Тренируется за {hero}
+chat_presence_map_caldavarphoenix		FOC
+chat_presence_not_taking_messages		не принимает сообщения
 
 
 
@@ -33241,6 +33266,8 @@ store_marketplace_trade_locked_btn			Торговля приостановлен
 store_marketplace_trade_locked_message			Торговля на площадке приостановлена: недавно сменились электронная почта или телефон вашего аккаунта.
 store_marketplace_price_rose			Продавец поднял цену этого лота. Проверьте новую цену и купите снова, если он вам все еще нужен.
 store_marketplace_listing_unavailable			Этот лот продали, сняли или изменили до завершения покупки. Ничего не куплено.
+store_purchase_price_changed			Цена изменилась. Данные магазина обновлены. Попробуйте ещё раз.
+store_purchase_already_owned			Этот товар у вас уже есть. Данные магазина обновлены.
 store_trade_device_title			Подтвердите устройство
 store_trade_device_intro			Чтобы защитить ваши предметы и Jade, торговля на площадке возможна только с подтвержденных устройств. Мы отправим 6-значный код на вашу подтвержденную электронную почту или телефон.
 store_trade_device_sent			Введите 6-значный код, отправленный на вашу подтвержденную электронную почту или телефон.
@@ -33253,10 +33280,12 @@ store_trade_device_rate_limited			Слишком много попыток. По
 store_trade_device_invalid_code			Код неверный или устарел. Проверьте последнее сообщение или отправьте новый код.
 store_trade_device_sign_in_again			Этот сеанс не удается подтвердить. Выйдите, войдите снова и повторите попытку.
 store_trade_device_generic			Что-то пошло не так. Попробуйте еще раз.
+store_trade_device_email_bounced			Письмо на адрес вашего аккаунта вернулось или попало в спам. Отправить код на этот адрес не получится. Подтвердите номер телефона в аккаунте, чтобы получить код по СМС, или обратитесь в поддержку для смены адреса электронной почты.
 store_trade_device_use_store			Перед торговлей подтвердите это устройство. Откройте площадку в магазине и купите или продайте там, чтобы получить код.
 main_reconnect_note		Примечание: если вернуться в матч не получается, зайдите в публичное лобби. Пока ошибка не исправлена, это сбросит ваш статус.
 boss_info_kongor_ability4_desc		Даёт 70% снижения длительности дебаффов, длительности оглушений и сопротивления замедлениям. При Оглушении эти сопротивления растут на 15% (предел 100%).\n\nВраги, атакующие Kongor, получают на 50% меньше вампиризма.
 mm_machine_tag_denied_reason_shared		^279{name}:^* делит компьютер с другим участником группы
+mm_truesight_denied_reason			^279{name}:^* античит не подтвердил отсутствие нарушений в недавней сессии
 mm_machine_tag_retag_error_generic		Не удалось сменить привязку. Повторите попытку позже.
 boss_info_kongor_reward2_name		Союзный Kongor
 options_checkbox_inventory_dragdrop		Перетаскивание предметов
@@ -33286,6 +33315,45 @@ store_marketplace_list_price				List price:
 store_marketplace_confirm_prompt			Точно выставить этот предмет?
 boss_info_stats_header		Характеристики
 vanity_this_item							this item
+store_purchase_title						ПОДТВЕРЖДЕНИЕ ПОКУПКИ
+store_purchase_title_rent					ПОДТВЕРЖДЕНИЕ АРЕНДЫ
+store_purchase_buy							КУПИТЬ
+store_purchase_rent							АРЕНДОВАТЬ
+store_purchase_buy_jades					КУПИТЬ ЗА JADE
+store_purchase_rent_jades					АРЕНДА ЗА JADE
+store_purchase_buy_tickets					КУПИТЬ ЗА БИЛЕТЫ
+store_purchase_rent_tickets					АРЕНДА ЗА БИЛЕТЫ
+store_purchase_cancel						ОТМЕНА
+store_purchase_sale							Скидка
+store_purchase_sale_tag						{sale} -{off}%
+store_purchase_owned_share					У вас есть {owned} из {total}
+store_purchase_marketplace					Предложение на площадке
+store_rarity_common							ОБЫЧНЫЙ
+store_rarity_uncommon						НЕОБЫЧНЫЙ
+store_rarity_rare							РЕДКИЙ
+store_rarity_epic							ЭПИЧЕСКИЙ
+store_rarity_legendary						ЛЕГЕНДАРНЫЙ
+store_kind_HeroSkin							Аватар
+store_kind_Announcer						Диктор
+store_kind_KillEffect						Эффект убийства
+store_kind_KillScreen						Экран убийства
+store_kind_Courier							Курьер
+store_kind_Raven							Ворон
+store_kind_Ward								Вард
+store_kind_Teleport							Телепорт
+store_kind_ItemSkin							Скин предмета
+store_kind_Roast							Насмешка
+store_kind_Gesture							Жест
+store_kind_Shoutout							Выкрик
+store_kind_Cheer							Подбадривание
+store_kind_Icon								Значок
+store_kind_NameColor						Цвет имени
+store_kind_Nameplate						Табличка имени
+store_kind_ProfileFrame						Рамка профиля
+store_kind_ProfileBackground				Фон профиля
+store_kind_ProfileEffect					Эффект профиля
+store_kind_AccountUpgrade					Улучшение аккаунта
+store_kind_Bundle							Набор
 options_hdr_black_point_tip		Положительные значения углубляют тени для большего контраста, отрицательные поднимают их. 0 - нейтрально.
 mm_machine_tag_whitelisted				Shared PC
 marketplace_event_ended							Event ended
@@ -33306,7 +33374,7 @@ store_marketplace_hide_sales_history		Скрыть историю продаж
 options_hdr_sdr_grade_tip		Применяет настройки обработки HDR (контраст, насыщенность, тонмаппинг) и на обычном мониторе. Если выключено, сохраняется исходная картинка SDR.
 boss_info_kongor_ability3_desc		Пассивно восстанавливает 5% макс. здоровья в сек. (отключается на 10 сек. при получении атаки).\n\nТакже даёт эффект Null Stone, блокирующий следующее направленное заклинание. Восстанавливается через 15 сек. после срабатывания.
 boss_info_phoenix_ability2_desc		Швыряет цепь вперёд, нанося 150 маг. урона и накладывая Оглушение на 1,5 сек. на задетых врагов. После короткой задержки цепь идёт обратно и наносит те же эффекты на возврате.
-store_unequip								Unequip
+store_unequip								Снять
 plinko_skip1					Click to
 globby_mute_voice_tip						Заглушить голос
 options_hdr_highlight_desat		Спад светов
@@ -33424,8 +33492,10 @@ marketplace_reward_claimed						Reward claimed
 options_hdr_peak		Пиковая яркость (нит)
 mm_unranked_regions_notice					В нерейтинговом режиме это отключено из-за малого числа игроков
 options_checkbox_inventory_dragdrop_tip		Если включено, предметы можно перетаскивать между слотами или на землю. Отключите, чтобы случайно не переложить и не выбросить предмет в бою. Правый клик по-прежнему берёт предмет, а Ctrl+Shift+клик выбрасывает его.
+options_checkbox_tactical_log_hero_icons			Значки героев в ленте убийств
+options_checkbox_tactical_log_hero_icons_tip		В ленте убийств перед именем каждого игрока появится значок его героя. Настройка действует только на новые сообщения.
 store_marketplace_play_banned_banner		Вашему аккаунту запрещено играть, поэтому покупать и продавать на площадке нельзя. Снять уже выставленные лоты по-прежнему можно.
-mm_machine_tag_denied_notice			Рейтинговая очередь недоступна: ^279{names}^* - компьютер привязан к другому аккаунту
+mm_machine_tag_denied_notice			Рейтинговая очередь недоступна: ^279{names}^*
 options_max_aspect_ratio_tip		Макс. соотношение сторон. 21:9 для ультрашироких мониторов.
 vanity_purchase_complete					Purchase Complete
 vanity_listing_failed						Listing Failed
@@ -33518,12 +33588,19 @@ mm_honor_coc_tip		Прочитать правила поведения Heroes of
 mm_npe_title		Аккаунт новичка
 mm_npe_body		Новички могут брать героев только своей роли. Все герои откроются после 100 матчей или раньше со статусом ветерана.
 mm_npe_cta		Стать ветераном
+mm_ad_winter_kicker						ТОЛЬКО ЭТОЙ ЗИМОЙ
+mm_ad_winter_title						РАСПРОДАЖА
+mm_ad_winter_body						Новые наборы и скидки в магазине.
+mm_ad_winter_features					Аватары, дикторы, курьеры и многое другое со скидкой.
+mm_ad_winter_cta						Посмотреть скидки
 mm_ad_flipflop_kicker				НОВЫЙ ЭКРАН УБИЙСТВА
 mm_ad_flipflop_title				FLIP-FLOP
 mm_ad_flipflop_body				Шлёп! След в пыли. Насмешка по-тайски.
 mm_ad_flipflop_features			40 тайских насмешек, английские субтитры и имя убийцы на табличке.
 mm_ad_cta						Купить
 mm_ad_view_store				В магазин
+mm_ad_bundle_kicker				НАБОР С ДИКТОРОМ MS. PUDDING
+mm_ad_bundle_title				VOODOO DOCTOR
 mm_client_version_outofdate		Версия клиента устарела, перезапустите игру для обновления.
 mm_queue_cooldown_btn		Очередь доступна через: {time}
 mm_queue_btn_required		Отметьте роль поддержки, чтобы встать в очередь

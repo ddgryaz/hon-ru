@@ -1,69 +1,69 @@
 ﻿
-kill0								{killer_color}{killer}^*^; уничтожил {victim_color}{victim}^*^; и получил ^y{gold}^* золота!!
+kill0								{killer_icon}{killer_color}{killer}^*^; уничтожил {victim_icon}{victim_color}{victim}^*^; и получил ^y{gold}^* золота!!
 
-kill1								{killer_color}{killer}^*^; уничтожил {victim_color}{victim}^*^; и получил ^y{gold}^* золота!!
+kill1								{killer_icon}{killer_color}{killer}^*^; уничтожил {victim_icon}{victim_color}{victim}^*^; и получил ^y{gold}^* золота!!
 
-kill2								{killer_color}{killer}^*^; уничтожил {victim_color}{victim}^*^; и получил ^y{gold}^* золота!!
+kill2								{killer_icon}{killer_color}{killer}^*^; уничтожил {victim_icon}{victim_color}{victim}^*^; и получил ^y{gold}^* золота!!
 
-kill3								{killer_color}{killer}^*^; уничтожил {victim_color}{victim}^*^; и получил ^y{gold}^* золота!!
+kill3								{killer_icon}{killer_color}{killer}^*^; уничтожил {victim_icon}{victim_color}{victim}^*^; и получил ^y{gold}^* золота!!
 
-kill4								{killer_color}{killer}^*^; уничтожил {victim_color}{victim}^*^; и получил ^y{gold}^* золота!
+kill4								{killer_icon}{killer_color}{killer}^*^; уничтожил {victim_icon}{victim_color}{victim}^*^; и получил ^y{gold}^* золота!
 
-first_kill							У {killer_color}{killer}^*^; ^rжажда крови^*! (^y+{gold}^* золота!)
+first_kill							У {killer_icon}{killer_color}{killer}^*^; ^rжажда крови^*! (^y+{gold}^* золота!)
 
 first_kill_team						{killer_color}{killer}^*^;: ^rжажда крови^*! (^y+{gold}^* золота на всю команду!)
 
-killstreak0							{killer_color}{killer}^*^; - ^082серийный убийца^*!
+killstreak0							{killer_icon}{killer_color}{killer}^*^; - ^082серийный убийца^*!
 
-killstreak1							{killer_color}{killer}^*^; - ^204абсолютный воин^*!
+killstreak1							{killer_icon}{killer_color}{killer}^*^; - ^204абсолютный воин^*!
 
-killstreak2							{killer_color}{killer}^*^; - ^808легенда^*!
+killstreak2							{killer_icon}{killer_color}{killer}^*^; - ^808легенда^*!
 
-killstreak3							{killer_color}{killer}^*^; ^840неудержим^*!
+killstreak3							{killer_icon}{killer_color}{killer}^*^; ^840неудержим^*!
 
-killstreak4							{killer_color}{killer}^*^; ^440беспощаден^*!!
+killstreak4							{killer_icon}{killer_color}{killer}^*^; ^440беспощаден^*!!
 
-killstreak5							{killer_color}{killer}^*^; ^848доминирует^*!!
+killstreak5							{killer_icon}{killer_color}{killer}^*^; ^848доминирует^*!!
 
-killstreak6							{killer_color}{killer}^*^; - ^800ЧЕМПИОН^*!!!
+killstreak6							{killer_icon}{killer_color}{killer}^*^; - ^800ЧЕМПИОН^*!!!
 
-killstreak7							{killer_color}{killer}^*^; устроил ^840КРОВАВУЮ БАНЮ^*! Кто-нибудь, УБЕЙТЕ ЕГО!
+killstreak7							{killer_icon}{killer_color}{killer}^*^; устроил ^840КРОВАВУЮ БАНЮ^*! Кто-нибудь, УБЕЙТЕ ЕГО!
 
-killstreak8							{killer_color}{killer}^*^; ^860БЕССМЕРТЕН^*!!
-
-
-
-streakend0							{killer} прервал серию ^082серийного убийцы^* {victim} и получил ^y{gold}^* золота!!
-
-streakend1							{killer} прервал серию ^204абсолютного воина^* {victim} и получил ^y{gold}^* золота!!
-
-streakend2							{killer} прервал серию ^808легендарного^* {victim} и получил ^y{gold}^* золота!!
-
-streakend3							{killer} прервал серию ^840неудержимого^* {victim} и получил ^y{gold}^* золота!!
-
-streakend4							{killer} прервал серию ^440беспощадного^* {victim} и получил ^y{gold}^* золота!!
-
-streakend5							{killer} прервал ^848доминирование^* {victim} и получил ^y{gold}^* золота!!
-
-streakend6							{killer} прервал серию ^800ЧЕМПИОНА^* {victim} и получил ^y{gold}^* золота!!
-
-streakend7							{killer} прервал ^840КРОВАВУЮ БАНЮ^* {victim} и получил ^y{gold}^* золота!!
-
-streakend8							{killer} прервал серию ^860БЕССМЕРТНОГО^* {victim} и получил ^y{gold}^* золота!!
+killstreak8							{killer_icon}{killer_color}{killer}^*^; ^860БЕССМЕРТЕН^*!!
 
 
 
-multikill0							{killer} делает ^008дабл-килл^*!
+streakend0							{killer_icon}{killer} прервал серию ^082серийного убийцы^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
 
-multikill1							{killer} делает ^084хет-трик^*!!!
+streakend1							{killer_icon}{killer} прервал серию ^204абсолютного воина^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
 
-multikill2							{killer} делает ^084квадра-килл^*!!!
+streakend2							{killer_icon}{killer} прервал серию ^808легендарного^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
 
-multikill3							{killer} ^084АННИГИЛИРОВАЛ^* противников!!!
+streakend3							{killer_icon}{killer} прервал серию ^840неудержимого^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
+
+streakend4							{killer_icon}{killer} прервал серию ^440беспощадного^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
+
+streakend5							{killer_icon}{killer} прервал ^848доминирование^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
+
+streakend6							{killer_icon}{killer} прервал серию ^800ЧЕМПИОНА^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
+
+streakend7							{killer_icon}{killer} прервал ^840КРОВАВУЮ БАНЮ^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
+
+streakend8							{killer_icon}{killer} прервал серию ^860БЕССМЕРТНОГО^* {victim_icon}{victim} и получил ^y{gold}^* золота!!
 
 
 
-killtower							{killer} разрушил башню {ping_tile}.\n{reward} получает ^y{gold} зол.^*
+multikill0							{killer_icon}{killer} делает ^008дабл-килл^*!
+
+multikill1							{killer_icon}{killer} делает ^084хет-трик^*!!!
+
+multikill2							{killer_icon}{killer} делает ^084квадра-килл^*!!!
+
+multikill3							{killer_icon}{killer} ^084АННИГИЛИРОВАЛ^* противников!!!
+
+
+
+killtower							{killer_icon}{killer} разрушил башню {ping_tile}.\n{reward} получает ^y{gold} зол.^*
 
 
 killmeleerax						Казармы ^724ближнего боя^* {victim} ({ping_tile}) разрушены.
@@ -462,19 +462,19 @@ teamwipe							{team} полностью уничтожен!!!
 
 
 
-teamkill							{killer} убил {victim}!! ^y{gold} зол.^* делится на команду.
+teamkill							{killer_icon}{killer} убил {victim_icon}{victim}!! ^y{gold} зол.^* делится на команду.
 
 
 
 neutralkill							{victim} был убит нейтральными крипами.
 
-kongorkill							{victim} был убит боссом Kongor.
+kongorkill							{victim_icon}{victim} был убит боссом Kongor.
 
-bosskill							{victim} был убит {boss}.
+bosskill							{victim_icon}{victim} был убит {boss_icon}{boss}.
 
 
 
-suicide								{victim} покончил с собой!
+suicide								{victim_icon}{victim} покончил с собой!
 
 
 
@@ -487,13 +487,13 @@ teamkilltower						{killer} разрушил башню {ping_tile}.\n{killer} �
 
 
 
-killkongor							{killer} убил босса Kongor. {reward} получает ^y{gold} зол.^*
+killkongor							{killer_icon}{killer} убил босса Kongor. {reward} получает ^y{gold} зол.^*
 
 teamkillkongor						{killer} убил босса Kongor. {killer} получает ^y{gold} зол.^*
 
-killboss							{killer} убил {boss}. {reward} получает ^y{gold} зол.^*
+killboss							{killer_icon}{killer} убил {boss_icon}{boss}. {reward} получает ^y{gold} зол.^*
 
-teamkillboss						{killer} убил {boss}. {killer} получает ^y{gold} зол.^*
+teamkillboss						{killer} убил {boss_icon}{boss}. {killer} получает ^y{gold} зол.^*
 
 
 
@@ -525,9 +525,9 @@ smackdown							{victim} был РАЗБИТ {killer}!
 
 humiliation							{killer} УНИЗИЛ {victim}!
 
-rival								{killer} полностью ^rДОМИНИРУЕТ^* над {victim}!
+rival								{killer_icon}{killer} полностью ^rДОМИНИРУЕТ^* над {victim_icon}{victim}!
 
-payback								{killer} ^rОТОМСТИЛ^* {victim}!
+payback								{killer_icon}{killer} ^rОТОМСТИЛ^* {victim_icon}{victim}!
 
 
 
@@ -1673,7 +1673,7 @@ showdown_towerdamage_victory_legion		Время вышло. Урон героя�
 courier_msg_delivering		Курьер доставляет
 showdown_random_victory_hellbourne		Время вышло. Все показатели равны! Хеллборн побеждает по жребию!
 vanity_msg_sabaisabai		{ownerPlayer_color}{ownerPlayer} ^999Сабай сабай!
-denytower		{player} ^444добил^* башню {ping_tile}!
+denytower		{player_icon}{player} ^444добил^* башню {ping_tile}!
 ping_ext_alt_courier_inventory_item		{account_color}{player_name}^*^; {player_color}({player_hero_name})^*: ^667{item}^* везут мне
 str_mult_bonus		{value}% силы
 courier_msg_has_returned		Курьер вернулся
@@ -1703,7 +1703,7 @@ courier_actions_queued				Везу ваши предметы.
 teamdenytower						{denier} ^444добил^* башню {ping_tile}!
 courier_msg_following				Курьер следует за вами и ждёт передачи предметов.
 showdown_creepscore_victory_legion			Время вышло. Легион побеждает по счёту крипов!
-deny								{killer_color}{killer}^*^; добил {victim_color}{victim}^*^;!
+deny								{killer_icon}{killer_color}{killer}^*^; добил {victim_icon}{victim_color}{victim}^*^;!
 vanity_msg_ilovemyteam				{ownerPlayer_color}{ownerPlayer} ^999обожает свою команду!
 // Сообщения обликов
 vanity_msg_firecracker		{ownerPlayer_color}{ownerPlayer}^*^; ^999подложил петарду под {targetPlayer_color}{targetPlayer}.^*^; ^999Бабахнет!

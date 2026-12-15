@@ -8,8 +8,13 @@ Start-HonLog 'hon-ru-uninstall.log' $env:TEMP
 trap { Write-HonError 'unexpected error' $_; break }
 
 try {
-    if (Test-HonRunning) {
-        Write-HonRunning
+    try {
+        $game = Find-HonGame
+    } catch {
+        $game = $null
+        Write-HonError 'game not found' $_
+    }
+    if ($game -and (Test-HonRunning $game)) {
         Show-HonMessage 'Сначала закройте игру и лаунчер Juvio.' 'OK' 'Warning' | Out-Null
         exit 1
     }
@@ -20,12 +25,6 @@ try {
         Write-HonLog "shortcut removed: $link"
     }
 
-    try {
-        $game = Find-HonGame
-    } catch {
-        $game = $null
-        Write-HonError 'game not found' $_
-    }
     if ($game) {
         Write-HonLog "files removed: $(Remove-HonFiles $game)"
 

@@ -19,6 +19,7 @@ for arg in "$@"; do
             echo "  --on-launch  wait for the game, place the translation after the"
             echo "               launcher checks, remove it after exit"
             echo "  --probe      same plus an inotify log of engine file access"
+            echo "  --timeout=SEC  wait this long for the launcher to appear (default: 3600)"
             echo "  no flags     place the files and exit (debug only: the launcher"
             echo "               treats them as extra files and demands an update)"
             exit 0 ;;
@@ -54,7 +55,8 @@ echo "Configs: $HON_DOCS_DIR"
 # Запоминаем лог до подготовки строк: из Steam лаунчер стартует одновременно
 # со скриптом, и его новый лог иначе можно принять за старый
 HON_BASELINE_LOG="$(ls -t "$(hon_logdir)"/*.log 2>/dev/null | head -n 1 || true)"
-export HON_BASELINE_LOG
+HON_BASELINE_SIZE="$(stat -c %s "$HON_BASELINE_LOG" 2>/dev/null || echo 0)"
+export HON_BASELINE_LOG HON_BASELINE_SIZE
 # По нему onlaunch поймёт, что лаунчер скачал патч в этом запуске
 export HON_ARCHIVE="$HON_GAME_DIR/resources0.jz"
 HON_ARCHIVE_STAMP="$(stat -c '%s/%Y' "$HON_ARCHIVE")"

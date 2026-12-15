@@ -1,10 +1,5 @@
-﻿# Лаунчер требует обновление на любой лишний файл в каталоге игры, поэтому
-# строки кладутся только после "Delegating to the entry point" в его логе
-# и убираются после выхода из игры
-
-param(
-    [int]$Timeout = 3600
-)
+﻿# Один запуск Juvio может включать несколько запусков игры.
+# После выхода из игры лаунчер почти сразу проверяет каталог снова.
 
 . (Join-Path $PSScriptRoot 'common.ps1')
 
@@ -24,95 +19,91 @@ Start-HonLog 'apply.log'
 # Окна скрыты: без этого необработанная ошибка не оставит следа
 trap { Write-HonError 'unexpected error' $_; break }
 
-function Get-HonNewestLog($logs) {
-    if (-not (Test-Path -LiteralPath $logs)) { return $null }
-    return Get-ChildItem -LiteralPath $logs -Filter '*.log' -File -ErrorAction SilentlyContinue |
-        Sort-Object LastWriteTimeUtc | Select-Object -Last 1
-}
-
-# Лог за время скачивания патча дорастает до мегабайтов: читаем только дописанное
-function Wait-HonDelegation($game, $baseline, $timeout) {
-    $marker = 'Delegating to the entry point'
-    $deadline = (Get-Date).AddSeconds($timeout)
-    $current = $null
-    $position = 0L
-    $carry = ''
-    $absent = 0
-    $tick = 0
-    $ioError = $false
-    $started = Get-Date
-    while ((Get-Date) -lt $deadline) {
-        $newest = Get-HonNewestLog $game.Logs
-        if ($newest -and $newest.FullName -ne $baseline) {
-            if ($newest.FullName -ne $current) {
-                $current = $newest.FullName
-                Write-HonLog "launcher log: $current"
-                $position = 0L
-                $carry = ''
-            }
-            try {
-                $fs = [IO.File]::Open($current, 'Open', 'Read', 'ReadWrite, Delete')
-                try {
-                    if ($fs.Length -gt $position) {
-                        $fs.Position = $position
-                        $buffer = New-Object byte[] ($fs.Length - $position)
-                        $read = $fs.Read($buffer, 0, $buffer.Length)
-                        $position += $read
-                        $text = $carry + [Text.Encoding]::UTF8.GetString($buffer, 0, $read)
-                        if ($text.Contains($marker)) {
-                            Write-HonLog ('launcher delegated after {0:N1} s' -f ((Get-Date) - $started).TotalSeconds)
-                            return $true
-                        }
-                        $carry = $text.Substring([Math]::Max(0, $text.Length - $marker.Length))
-                    }
-                } finally {
-                    $fs.Close()
-                }
-            } catch [IO.IOException] {
-                # Лаунчер держит лог в первые миллисекунды: это не ошибка
-                if (-not $ioError) { Write-HonLog "launcher log busy: $($_.Exception.Message)"; $ioError = $true }
-            }
-        }
-        if ((++$tick % 25) -eq 0) {
-            if (Test-HonRunning) { $absent = 0 } elseif (++$absent -ge 6) {
-                Write-HonLog 'launcher closed before the game started'
-                Write-HonLauncherLog $current
-                return $false
-            }
-        }
-        Start-Sleep -Milliseconds 20
-    }
-    Write-HonLog "launcher did not delegate in $timeout s"
-    Write-HonLauncherLog $current
-    return $false
-}
-
-# Конец лога лаунчера: почему он не дошёл до запуска игры
-function Write-HonLauncherLog($path) {
-    if (-not $path) {
-        Write-HonLog 'launcher wrote no new log'
-        return
-    }
+# Готовим файлы на том же диске, вне проверяемого каталога игры.
+function Prepare-HonFiles($ready, $plan) {
     try {
-        $fs = [IO.File]::Open($path, 'Open', 'Read', 'ReadWrite, Delete')
-        try {
-            $reader = New-Object IO.StreamReader($fs)
-            $lines = $reader.ReadToEnd() -split "`r?`n" | Where-Object { $_ } | Select-Object -Last 20
-        } finally {
-            $fs.Close()
+        [void][IO.Directory]::CreateDirectory($ready)
+        foreach ($file in $plan) {
+            [IO.File]::WriteAllBytes((Join-Path $ready $file.Name), $file.Bytes)
         }
-        Write-HonLog "last lines of ${path}:"
-        foreach ($line in $lines) { Write-HonLog "  | $line" }
+        return $true
     } catch {
-        Write-HonError 'launcher log not read' $_
+        Write-HonError 'cannot stage translation, will write files on launch' $_
+        return $false
     }
 }
 
-function Wait-HonExit {
+function Add-HonFiles($game, $plan, $ready, $prepared) {
+    if ($prepared -and -not [IO.Directory]::Exists($game.Target)) {
+        try {
+            [IO.Directory]::Move($ready, $game.Target)
+            Write-HonLog "files ready: $($plan.Count) in $($game.Target)"
+            return
+        } catch {
+            Write-HonError 'cannot move translation directory, trying individual files' $_
+        }
+    }
+
+    # В stringtables могут быть другие файлы. Сам каталог тогда не заменяем.
+    [void][IO.Directory]::CreateDirectory($game.Target)
+    $written = 0
+    foreach ($file in $plan) {
+        try {
+            if ($prepared) {
+                [IO.File]::Move((Join-Path $ready $file.Name), $file.Path)
+            } else {
+                [IO.File]::WriteAllBytes($file.Path, $file.Bytes)
+            }
+            $written++
+        } catch {
+            Write-HonError "not written $($file.Path)" $_
+        }
+    }
+    Write-HonLog "files written: $written of $($plan.Count) to $($game.Target)"
+}
+
+# Juvio держит лог закрытым для чтения. После проверки файлов он запускает
+# отдельный процесс игры и остаётся открыт для следующего нажатия Play.
+function Watch-HonLauncher($game, $plan, $archiveBefore, $ready, $prepared) {
     $absent = 0
-    while ($absent -lt 3) {
-        Start-Sleep -Seconds 1
-        if (Test-HonRunning) { $absent = 0 } else { $absent++ }
+    $processCheck = [Diagnostics.Stopwatch]::StartNew()
+    Write-HonLog 'waiting for heroesofnewerth.exe'
+    while ($true) {
+        $engine = Get-HonProcess $game.Engine
+        if ($engine) {
+            try {
+                $item = Get-Item -LiteralPath $game.Archive
+                $archiveAfter = '{0}/{1}' -f $item.Length, $item.LastWriteTimeUtc.Ticks
+                if ($archiveAfter -ne $archiveBefore) {
+                    Write-HonLog 'game patched, restart the launcher to load the translation'
+                    return
+                }
+                try {
+                    Add-HonFiles $game $plan $ready $prepared
+                    Write-HonLog "game pid $($engine.Id)"
+                    $engine.WaitForExit()
+                } finally {
+                    $removed = Remove-HonFiles $game
+                    Write-HonLog "game closed, files removed: $removed"
+                }
+            } finally {
+                $engine.Dispose()
+            }
+            $absent = 0
+            $prepared = Prepare-HonFiles $ready $plan
+        }
+        if ($processCheck.ElapsedMilliseconds -ge 500) {
+            $processCheck.Restart()
+            $launcher = Get-HonProcess $game.Exe
+            if ($launcher) {
+                $launcher.Dispose()
+                $absent = 0
+            } elseif (++$absent -ge 6) {
+                Write-HonLog 'launcher closed'
+                return
+            }
+        }
+        Start-Sleep -Milliseconds 10
     }
 }
 
@@ -128,8 +119,7 @@ try {
     exit 1
 }
 
-if (Test-HonRunning) {
-    Write-HonRunning
+if (Test-HonRunning $game) {
     Show-HonMessage 'Игра или лаунчер уже запущены. Закройте их и запустите ярлык ещё раз.' 'OK' 'Warning' | Out-Null
     exit 0
 }
@@ -190,7 +180,8 @@ try {
             Write-HonLog ('{0,-16} translated {1,5}, english {2,4}, {3} bytes' -f
                 $base, $merged.Translated, $merged.Kept, $merged.Bytes.Length)
             foreach ($suffix in $HonStrSuffixes) {
-                $plan += [pscustomobject]@{ Path = Join-Path $game.Target ($base + $suffix); Bytes = $merged.Bytes }
+                $name = $base + $suffix
+                $plan += [pscustomobject]@{ Name = $name; Path = Join-Path $game.Target $name; Bytes = $merged.Bytes }
             }
             [void]$sha.TransformBlock($merged.Bytes, 0, $merged.Bytes.Length, $null, 0)
         }
@@ -223,40 +214,21 @@ try {
     Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-$baseline = Get-HonNewestLog $game.Logs
-if ($baseline) { $baseline = $baseline.FullName }
-Start-HonGame $game
-if (-not $plan) { exit 0 }
+if (-not $plan) {
+    Start-HonGame $game
+    exit 0
+}
 
+$parent = $HonDataDir
+if ([IO.Path]::GetPathRoot($parent) -ne [IO.Path]::GetPathRoot($game.Target)) {
+    $parent = $game.Root
+}
+$ready = Join-Path $parent ('hon-ru-' + [guid]::NewGuid())
 try {
-    if (-not (Wait-HonDelegation $game $baseline $Timeout)) {
-        exit 0
-    }
-
-    # Лаунчер обновил игру в этом запуске: база от старой версии, новые ключи
-    # вылезли бы сырыми именами. Переводим со следующего запуска
-    $item = Get-Item -LiteralPath $game.Archive
-    $archiveAfter = '{0}/{1}' -f $item.Length, $item.LastWriteTimeUtc.Ticks
-    if ($archiveAfter -ne $archiveBefore) {
-        Write-HonLog "game patched during this launch ($archiveBefore -> $archiveAfter), translation from the next launch"
-        exit 0
-    }
-
-    New-Item -ItemType Directory -Force -Path $game.Target | Out-Null
-    $written = 0
-    foreach ($file in $plan) {
-        try {
-            [IO.File]::WriteAllBytes($file.Path, $file.Bytes)
-            $written++
-        } catch {
-            Write-HonError "not written $($file.Path)" $_
-        }
-    }
-    Write-HonLog "files written: $written of $($plan.Count) to $($game.Target)"
-    Wait-HonExit
-    Write-HonLog 'game closed'
+    $prepared = Prepare-HonFiles $ready $plan
+    Start-HonGame $game
+    Watch-HonLauncher $game $plan $archiveBefore $ready $prepared
 } finally {
-    $removed = Remove-HonFiles $game
-    Write-HonLog "files removed: $removed"
+    Remove-Item -LiteralPath $ready -Recurse -Force -ErrorAction SilentlyContinue
     $mutex.ReleaseMutex()
 }

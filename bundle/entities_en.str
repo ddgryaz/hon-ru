@@ -61627,7 +61627,7 @@ State_Pearl_Ability4_name										Preservation
 
 
 
-State_Pearl_Ability4_FRAME_effect								Урон, получаемый от врагов за пределами пузыря, уменьшен на {30,50,70}%.
+State_Pearl_Ability4_FRAME_effect								Урон, получаемый от врагов за пределами пузыря, уменьшен на {45,60,75}%.
 
 
 
@@ -61635,7 +61635,7 @@ State_Pearl_Ability4_FRAME_effect								Урон, получаемый от в�
 
 
 
-State_Pearl_Ability4_FRAME_effect:pearl_ability4_Enemy			Урон, наносимый врагам за пределами пузыря, уменьшен на {30,50,70}%.
+State_Pearl_Ability4_FRAME_effect:pearl_ability4_Enemy			Урон, наносимый врагам за пределами пузыря, уменьшен на {45,60,75}%.
 
 
 

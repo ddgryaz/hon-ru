@@ -161,7 +161,7 @@ def cmd_cfg_restore(path, saved):
 
 
 def game_running(pattern):
-    """Запущен ли процесс игры.
+    """Запущен ли лаунчер.
 
     Ищем по имени процесса, а не по командной строке: пути к игре содержат
     "Juvio", и поиск по -f находил сам этот скрипт.
@@ -196,17 +196,10 @@ def main():
 
 
 def cmd_onlaunch(stage, targets, suffixes, logdir, timeout, pattern, probe=False):
-    """Кладёт перевод в окно между проверками лаунчера и стартом движка.
-
-    Лаунчер считает установку битой, если в каталоге игры есть файл, которого
-    нет в его манифесте: требует обновление и вычищает каталог. Строку
-    "Delegating to the entry point" он пишет, когда проверки позади и
-    управление уходит движку; движок открывает stringtables примерно через
-    100 мс. После выхода из игры убираем файлы, чтобы следующий запуск
-    лаунчера снова прошёл чисто.
-    """
-    import time
+    """Следит за всеми запусками игры из одного окна Juvio."""
     import glob
+    import signal
+    import time
 
     sources = {}
     for name in sorted(os.listdir(stage)):
@@ -226,117 +219,148 @@ def cmd_onlaunch(stage, targets, suffixes, logdir, timeout, pattern, probe=False
 
     def newest_log():
         logs = glob.glob(os.path.join(logdir, '*.log'))
-        return max(logs, key=os.path.getmtime) if logs else None
+        try:
+            return max(logs, key=os.path.getmtime, default=None)
+        except OSError:
+            # Лог могли удалить между поиском и stat. Повторим на следующем шаге.
+            return None
 
-    def delegated(path):
+    # Лаунчер может быть уже открыт. Пропускаем только старую часть лога.
+    current = os.environ.get('HON_BASELINE_LOG') or None
+    position = int(os.environ.get('HON_BASELINE_SIZE', 0))
+    if 'HON_BASELINE_LOG' not in os.environ:
+        current = newest_log()
+        position = os.path.getsize(current) if current else 0
+
+    start = b'Transitioning to STATUS_PLAYING'
+    end = b'The game process ended'
+    carry = b''
+    playing = False
+
+    def read_event():
+        nonlocal current, position, carry
+        # Между запусками игры лаунчер может перейти на новый журнал.
+        path = current if playing else newest_log()
         if not path:
-            return False
+            return None
         try:
             with open(path, 'rb') as fh:
-                return b'Delegating to the entry point' in fh.read()
+                if path != current or os.fstat(fh.fileno()).st_size < position:
+                    current, position, carry = path, 0, b''
+                fh.seek(position)
+                chunk = fh.read()
+                position = fh.tell()
         except OSError:
+            return None
+        if not chunk:
+            return None
+        data = carry + chunk
+        play, stop = data.rfind(start), data.rfind(end)
+        # Запись может оборваться посреди маркера.
+        remainder = data[max(play, stop) + 1:]
+        carry = remainder[-max(len(start), len(end)):]
+        if play != stop:
+            return play > stop
+        return None
+
+    def archive_changed():
+        if 'HON_ARCHIVE' not in os.environ:
             return False
-
-    # apply.sh запоминает лог до подготовки строк; без него - текущий
-    if 'HON_BASELINE_LOG' in os.environ:
-        baseline = os.environ['HON_BASELINE_LOG'] or None
-    else:
-        baseline = newest_log()
-    print('  waiting for the game to start (current log: %s)'
-          % (os.path.basename(baseline) if baseline else 'none'))
-
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        current = newest_log()
-        if current and (not baseline or os.path.basename(current)
-                        != os.path.basename(baseline)) and delegated(current):
-            break
-        time.sleep(0.02)
-    else:
-        print('  the game never started, exiting')
-        return
-
-    # Лаунчер обновил игру в этом запуске: база от старой версии, новые ключи
-    # вылезли бы сырыми именами. Переводим со следующего запуска
-    if 'HON_ARCHIVE' in os.environ:
         try:
             st = os.stat(os.environ['HON_ARCHIVE'])
             stamp = '%d/%d' % (st.st_size, int(st.st_mtime))
+            return stamp != os.environ.get('HON_ARCHIVE_STAMP')
         except OSError:
-            stamp = None
-        if stamp != os.environ.get('HON_ARCHIVE_STAMP'):
-            print('  game patched during this launch, translation from the next launch')
-            return
+            return True
 
-    written = 0
-    for path, blob in plan:
-        try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, 'wb') as fh:
-                fh.write(blob)
-            written += 1
-        except OSError:
-            pass
-    placed_at = time.time()
-    print('  launcher delegated to the engine, files written: %d' % written)
-
-    # Дальше файлы обязаны быть убраны при любом исходе: если они переживут
-    # скрипт, следующий запуск лаунчера сочтёт установку битой и зациклится
-    # на "требуется обновление"
-    import signal
-
-    def _stop(signum, frame):
-        raise KeyboardInterrupt
-
-    for sig in (signal.SIGTERM, signal.SIGHUP):
-        try:
-            signal.signal(sig, _stop)
-        except (OSError, ValueError):
-            pass
-
-    # Без inotify не отличить "движок не читает диск" от "не успели положить"
     probes = []
-    if probe:
-        import subprocess
-        script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              'probe.py')
-        probes = [subprocess.Popen([sys.executable, script, t,
-                                    str(placed_at), '90'])
-                  for t in targets if os.path.isdir(t)]
 
-    try:
-        seen = False
-        while time.time() < deadline + 7200:
-            if game_running(pattern):
-                seen = True
-            elif seen:
-                break
-            time.sleep(1.0)
-
-        for pr in probes:
+    def place():
+        written = 0
+        for path, blob in plan:
             try:
-                pr.wait(timeout=95)
-            except Exception:
-                pr.kill()
-    except KeyboardInterrupt:
-        print('  interrupted')
-    finally:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, 'wb') as fh:
+                    fh.write(blob)
+                written += 1
+            except OSError as exc:
+                print('  cannot write %s: %s' % (path, exc))
+        print('  game started, files written: %d' % written)
+        if probe:
+            import subprocess
+            script = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'probe.py')
+            for target in targets:
+                if os.path.isdir(target):
+                    probes.append(subprocess.Popen(
+                        [sys.executable, '-u', script, target, str(time.time()), '90']))
+
+    def remove():
         for pr in probes:
             if pr.poll() is None:
-                pr.kill()
+                pr.terminate()
+            pr.wait()
+        probes.clear()
         removed = 0
         for path, _ in plan:
             try:
                 os.remove(path)
                 removed += 1
-            except OSError:
+            except FileNotFoundError:
                 pass
+            except OSError as exc:
+                print('  cannot remove %s: %s' % (path, exc))
         for target in targets:
             try:
                 os.rmdir(target)
             except OSError:
                 pass
         print('  files removed: %d' % removed)
+
+    def stop_script(signum, frame):
+        raise KeyboardInterrupt
+
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        try:
+            signal.signal(sig, stop_script)
+        except (OSError, ValueError):
+            pass
+
+    print('  waiting for Play in the launcher')
+    seen = False
+    deadline = time.monotonic() + timeout
+    check_process = 0
+    absent = 0
+    try:
+        # Таймаут нужен только до появления лаунчера.
+        while seen or time.monotonic() < deadline:
+            event = read_event()
+            if event and not playing:
+                if archive_changed():
+                    print('  game patched, restart the launcher to load the translation')
+                    return
+                seen = playing = True
+                place()
+            elif event is False and playing:
+                # После выхода Juvio почти сразу проверяет каталог игры.
+                remove()
+                playing = False
+
+            now = time.monotonic()
+            if now >= check_process:
+                check_process = now + 0.5
+                if game_running(pattern):
+                    seen, absent = True, 0
+                elif seen:
+                    absent += 1
+                    if absent >= 6:
+                        return
+            time.sleep(0.05 if playing else 0.02)
+        print('  timed out waiting for the launcher')
+    except KeyboardInterrupt:
+        print('  interrupted')
+    finally:
+        if playing:
+            remove()
 
 
 if __name__ == '__main__':

@@ -201,7 +201,7 @@ function Find-HonGame {
         Game    = $game
         Archive = Join-Path $game 'resources0.jz'
         Exe     = Join-Path $root 'bin\juvio.exe'
-        Logs    = Join-Path $root 'logs'
+        Engine  = Join-Path $root 'bin\heroesofnewerth.exe'
         Docs    = $docs
         Target  = Join-Path $game 'stringtables'
     }
@@ -223,15 +223,36 @@ function Show-HonGameNotFound($reason, $retry) {
         "загрузки и $retry ещё раз.") 'OK' 'Error' | Out-Null
 }
 
-function Test-HonRunning {
-    return [bool](Get-Process -Name 'juvio' -ErrorAction SilentlyContinue)
+$HonSessionId = [Diagnostics.Process]::GetCurrentProcess().SessionId
+
+# Одинаковые имена процессов возможны у разных установок и пользователей.
+function Get-HonProcess($exe) {
+    $name = [IO.Path]::GetFileNameWithoutExtension($exe)
+    $found = $null
+    foreach ($p in [Diagnostics.Process]::GetProcessesByName($name)) {
+        try {
+            if (-not $found -and $p.SessionId -eq $HonSessionId -and $p.MainModule.FileName -eq $exe) {
+                $found = $p
+                continue
+            }
+        } catch {
+            # Процесс мог завершиться или быть недоступен в этом сеансе.
+        }
+        $p.Dispose()
+    }
+    return $found
 }
 
-function Write-HonRunning {
-    foreach ($p in Get-Process -Name 'juvio' -ErrorAction SilentlyContinue) {
-        $path = try { $p.Path } catch { '?' }
-        Write-HonLog "running: juvio pid $($p.Id), $path"
+function Test-HonRunning($game) {
+    foreach ($exe in $game.Exe, $game.Engine) {
+        $p = Get-HonProcess $exe
+        if ($p) {
+            Write-HonLog "running: pid $($p.Id), $exe"
+            $p.Dispose()
+            return $true
+        }
     }
+    return $false
 }
 
 # Лишний файл в каталоге игры - и лаунчер требует обновление. Чужое не трогаем.
